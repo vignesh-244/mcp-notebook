@@ -1,0 +1,28 @@
+{
+  "dxt_version": "0.1",
+  "name": "notebooklm",
+  "display_name": "NotebookLM",
+  "version": "1.0.0",
+  "description": "Full NotebookLM control — notebooks, sources, chat, artifacts, research.",
+
+  "server": {
+    "type": "node",
+    "entry_point": "dist/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/server.js"],
+      "env": {
+        "NOTEBOOKLM_STORAGE_PATH": "${user_config.storage_path}"
+      }
+    }
+  },
+  "user_config": {
+    "storage_path": {
+      "type": "string",
+      "title": "Storage state path",
+      "description": "Path to your NotebookLM session file. To sign in, just tell Claude: \"Log in to my NotebookLM\" — it will handle the rest and save the session here automatically.",
+      "default": "${HOME}/.notebooklm/storage_state.json",
+      "required": true
+    }
+  }
+}
